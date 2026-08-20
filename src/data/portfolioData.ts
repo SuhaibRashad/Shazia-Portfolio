@@ -7,7 +7,7 @@ export const PERSONAL_INFO = {
   location: "Vijaynagar, Bangalore 560023, India",
   email: "sulthanashazia475@gmail.com",
   phone: "+91 7975012313",
-  linkedin: "https://linkedin.com/in/shazia-sulthana",
+  linkedin: "https://www.linkedin.com/in/shazia-sulthana-5bb26b300/",
   availability: "Open for Full-time Roles & Strategic Collaborations",
   summary: "A motivated, detail-oriented professional with a strong foundation in digital marketing, content strategy, human resources, and client relations. Proven ability to synthesize analytical insights with creative strategy to execute impactful marketing campaigns, streamline recruitment operations, and drive business growth.",
   languages: [

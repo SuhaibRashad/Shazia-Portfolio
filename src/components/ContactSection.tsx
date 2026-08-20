@@ -1,19 +1,10 @@
 import React, { useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Mail, Phone, MapPin, Linkedin, Copy, Check, Send, Sparkles, MessageSquare, Clock, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Copy, Check, MessageSquare, ArrowUpRight, Sparkles } from 'lucide-react';
 
 export const ContactSection: React.FC = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
-  
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: 'Marketing & Content Strategy',
-    message: ''
-  });
-
-  const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'sent'>('idle');
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -25,21 +16,6 @@ export const ContactSection: React.FC = () => {
     navigator.clipboard.writeText(PERSONAL_INFO.phone);
     setCopiedPhone(true);
     setTimeout(() => setCopiedPhone(false), 2500);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setFormStatus('submitting');
-    setTimeout(() => {
-      setFormStatus('sent');
-      setFormData({
-        name: '',
-        email: '',
-        subject: 'Marketing & Content Strategy',
-        message: ''
-      });
-    }, 800);
   };
 
   return (
@@ -56,201 +32,181 @@ export const ContactSection: React.FC = () => {
             Let’s Build Something Meaningful Together.
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base mt-2">
-            Whether you’re looking for a driven Marketing & Content Strategist, HR Specialist, or creative project collaborator, my inbox is open.
+            Whether you’re looking for a driven Marketing & Content Strategist, HR Specialist, or creative project collaborator, reach out directly through any of the channels below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Contact Details & Quick Badges (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
-            {/* Email Card */}
-            <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-850 flex items-start justify-between gap-4 group">
-              <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-emerald-400 shrink-0 mt-0.5">
+        {/* Contact Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {/* Email Card */}
+          <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-850 flex flex-col justify-between group hover:border-emerald-500/40 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-emerald-400">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
-                  <div className="text-xs font-mono-code text-zinc-500 uppercase tracking-wider">Email Address</div>
-                  <a
-                    href={`mailto:${PERSONAL_INFO.email}`}
-                    className="text-sm sm:text-base font-semibold text-zinc-200 hover:text-emerald-400 transition-colors break-all"
-                  >
-                    {PERSONAL_INFO.email}
-                  </a>
-                  <div className="text-[11px] text-zinc-500 mt-1">Direct replies within 24 hours</div>
-                </div>
+                <button
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-800/60 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs font-mono transition-colors"
+                  title="Copy Email"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-emerald-400">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
-
-              <button
-                onClick={handleCopyEmail}
-                className="p-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors shrink-0"
-                title="Copy Email"
+              <div className="text-xs font-mono-code text-zinc-500 uppercase tracking-wider">Email Address</div>
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="text-base sm:text-lg font-semibold text-zinc-100 group-hover:text-emerald-400 transition-colors mt-1 block break-all"
               >
-                {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-              </button>
+                {PERSONAL_INFO.email}
+              </a>
+              <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Direct inquiries for full-time roles, freelance projects, and marketing strategy discussions.
+              </p>
             </div>
 
-            {/* Phone Card */}
-            <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-850 flex items-start justify-between gap-4 group">
-              <div className="flex items-start gap-3.5">
-                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sky-400 shrink-0 mt-0.5">
+            <div className="pt-5 mt-5 border-t border-zinc-800/60 flex items-center justify-between">
+              <span className="text-[11px] text-zinc-500 font-mono">Replies within 24h</span>
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+              >
+                <span>Compose Mail</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Phone Card */}
+          <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-850 flex flex-col justify-between group hover:border-sky-500/40 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sky-400">
                   <Phone className="w-5 h-5" />
                 </div>
-                <div>
-                  <div className="text-xs font-mono-code text-zinc-500 uppercase tracking-wider">Direct Phone</div>
-                  <a
-                    href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
-                    className="text-sm sm:text-base font-semibold text-zinc-200 hover:text-sky-400 transition-colors"
-                  >
-                    {PERSONAL_INFO.phone}
-                  </a>
-                  <div className="text-[11px] text-zinc-500 mt-1">Calling & WhatsApp available</div>
-                </div>
+                <button
+                  onClick={handleCopyPhone}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-800/60 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs font-mono transition-colors"
+                  title="Copy Phone"
+                >
+                  {copiedPhone ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="text-emerald-400">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
               </div>
-
-              <button
-                onClick={handleCopyPhone}
-                className="p-2 rounded-lg bg-zinc-800/60 hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors shrink-0"
-                title="Copy Phone"
+              <div className="text-xs font-mono-code text-zinc-500 uppercase tracking-wider">Direct Phone & WhatsApp</div>
+              <a
+                href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
+                className="text-base sm:text-lg font-semibold text-zinc-100 group-hover:text-sky-400 transition-colors mt-1 block"
               >
-                {copiedPhone ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
-              </button>
+                {PERSONAL_INFO.phone}
+              </a>
+              <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Available for phone consultations, exploratory calls, and WhatsApp business communications.
+              </p>
             </div>
 
-            {/* Location & LinkedIn Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-850">
-                <div className="flex items-center gap-2 text-zinc-400 text-xs mb-1">
-                  <MapPin className="w-4 h-4 text-zinc-500" />
-                  <span>Location</span>
-                </div>
-                <div className="text-sm font-semibold text-zinc-200">Vijaynagar, Bangalore</div>
-                <div className="text-[11px] text-zinc-500 font-mono mt-0.5">560023 • India</div>
-              </div>
+            <div className="pt-5 mt-5 border-t border-zinc-800/60 flex items-center justify-between">
+              <span className="text-[11px] text-zinc-500 font-mono">Mon – Sat, IST</span>
+              <a
+                href={`tel:${PERSONAL_INFO.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors"
+              >
+                <span>Call Now</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
 
+          {/* LinkedIn & Professional Network */}
+          <div className="p-6 rounded-2xl bg-zinc-900/50 border border-zinc-850 flex flex-col justify-between group hover:border-blue-500/40 transition-all">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <div className="p-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-blue-400">
+                  <Linkedin className="w-5 h-5" />
+                </div>
+                <span className="px-2.5 py-1 rounded-full bg-blue-950/40 border border-blue-900/40 text-[11px] font-mono text-blue-300">
+                  Verified Profile
+                </span>
+              </div>
+              <div className="text-xs font-mono-code text-zinc-500 uppercase tracking-wider">Professional Network</div>
               <a
                 href={PERSONAL_INFO.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-5 rounded-2xl bg-zinc-900/40 border border-zinc-850 hover:border-sky-500/40 transition-colors flex flex-col justify-between group"
+                className="text-base sm:text-lg font-semibold text-zinc-100 group-hover:text-blue-400 transition-colors mt-1 block"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sky-400 text-xs">
-                    <Linkedin className="w-4 h-4" />
-                    <span>LinkedIn</span>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all" />
-                </div>
-                <div className="text-sm font-semibold text-zinc-200 mt-2">Connect with Shazia</div>
+                linkedin.com/in/shazia-sulthana
               </a>
+              <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
+                Connect on LinkedIn for endorsements, professional references, and career milestones.
+              </p>
             </div>
 
-            {/* Quick Status Pill */}
-            <div className="p-4 rounded-xl bg-emerald-950/20 border border-emerald-900/30 flex items-center gap-3">
-              <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-              <div className="text-xs text-emerald-300">
-                Currently exploring full-time opportunities in Bangalore & remote creative roles.
+            <div className="pt-5 mt-5 border-t border-zinc-800/60 flex items-center justify-between">
+              <span className="text-[11px] text-zinc-500 font-mono">1,000+ Network</span>
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                <span>View LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Location & Availability Banner */}
+        <div className="mt-8 p-6 rounded-2xl bg-zinc-900/40 border border-zinc-850 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <div className="flex items-start gap-4">
+            <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-400 shrink-0 mt-0.5">
+              <MapPin className="w-5 h-5 text-emerald-400" />
+            </div>
+            <div>
+              <div className="text-xs font-mono-code text-zinc-500 uppercase tracking-wider">Base Location</div>
+              <div className="text-sm font-semibold text-zinc-200 mt-0.5">
+                Vijaynagar, Bangalore — 560023, Karnataka, India
+              </div>
+              <div className="text-xs text-zinc-400 mt-1">
+                Open to on-site roles across Bangalore tech hubs and hybrid/remote arrangements globally.
               </div>
             </div>
           </div>
 
-          {/* Interactive Direct Message Form (7 cols) */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-zinc-900/60 border border-zinc-850 shadow-xl">
-            <h3 className="text-xl font-display font-bold text-zinc-100 mb-1">
-              Send a Direct Message
-            </h3>
-            <p className="text-xs text-zinc-400 mb-6">
-              Fill in the form below and it will reach Shazia Sulthana instantly.
-            </p>
-
-            {formStatus === 'sent' ? (
-              <div className="p-8 rounded-xl bg-emerald-950/30 border border-emerald-800/40 text-center space-y-3 animate-in fade-in">
-                <div className="w-12 h-12 rounded-full bg-emerald-900/50 text-emerald-300 mx-auto flex items-center justify-center">
-                  <Check className="w-6 h-6" />
-                </div>
-                <h4 className="text-lg font-display font-bold text-zinc-100">Message Delivered!</h4>
-                <p className="text-xs text-zinc-300 max-w-md mx-auto">
-                  Thank you for reaching out. Your inquiry has been routed to Shazia Sulthana at <span className="text-emerald-400">{PERSONAL_INFO.email}</span>.
-                </p>
-                <button
-                  onClick={() => setFormStatus('idle')}
-                  className="mt-4 px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 transition-colors"
-                >
-                  Send Another Message
-                </button>
+          <div className="flex items-start gap-4 md:border-l md:border-zinc-800 md:pl-6">
+            <div className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse shrink-0 mt-1.5" />
+            <div>
+              <div className="text-xs font-mono-code text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>Current Opportunity Status</span>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-mono-code text-zinc-400 uppercase tracking-wider mb-1.5">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Rahul Sharma"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-mono-code text-zinc-400 uppercase tracking-wider mb-1.5">
-                      Your Email *
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="e.g. rahul@company.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-emerald-500/60 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono-code text-zinc-400 uppercase tracking-wider mb-1.5">
-                    Subject / Discussion Area
-                  </label>
-                  <select
-                    value={formData.subject}
-                    onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-200 focus:outline-none focus:border-emerald-500/60 transition-colors cursor-pointer"
-                  >
-                    <option value="Marketing & Content Strategy">Marketing & Content Strategy Opportunity</option>
-                    <option value="HR & Talent Acquisition Role">HR & Talent Acquisition Role</option>
-                    <option value="Brand Design & Creative Campaign">Brand Design & Creative Campaign Project</option>
-                    <option value="General Collaboration / Networking">General Collaboration / Networking</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono-code text-zinc-400 uppercase tracking-wider mb-1.5">
-                    Your Message *
-                  </label>
-                  <textarea
-                    required
-                    rows={4}
-                    placeholder="Describe your project, open role, or collaboration idea..."
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-emerald-500/60 transition-colors resize-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={formStatus === 'submitting'}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-zinc-950 font-semibold text-xs transition-colors shadow-lg shadow-emerald-950/40 cursor-pointer disabled:opacity-50"
-                >
-                  <Send className="w-3.5 h-3.5" />
-                  <span>{formStatus === 'submitting' ? 'Transmitting...' : 'Send Direct Message'}</span>
-                </button>
-              </form>
-            )}
+              <div className="text-sm font-semibold text-zinc-200 mt-0.5">
+                Actively Seeking Full-Time Opportunities
+              </div>
+              <div className="text-xs text-zinc-400 mt-1">
+                Targeting roles in Brand Marketing, Content Strategy, HR Talent Operations, and Digital Growth.
+              </div>
+            </div>
           </div>
         </div>
 

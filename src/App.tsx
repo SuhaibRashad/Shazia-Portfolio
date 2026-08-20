@@ -7,7 +7,6 @@ import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProjectsShowcase } from './components/ProjectsShowcase';
-import { DesignSuggestions, ACCENT_THEMES } from './components/DesignSuggestions';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
 import { SkillsSection } from './components/SkillsSection';
 import { AwardsGallery } from './components/AwardsGallery';
@@ -22,12 +21,11 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>('hero');
-  const [currentAccent, setCurrentAccent] = useState<string>(ACCENT_THEMES[0].hex);
 
   // Active section detection on scroll
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'projects', 'design-system', 'experience', 'skills', 'awards', 'contact'];
+      const sections = ['hero', 'projects', 'experience', 'skills', 'awards', 'contact'];
       const scrollPosition = window.scrollY + 200;
 
       for (const section of sections) {
@@ -71,11 +69,6 @@ export default function App() {
 
         <ProjectsShowcase
           onSelectProject={(proj) => setSelectedProject(proj)}
-        />
-
-        <DesignSuggestions
-          currentAccent={currentAccent}
-          onSelectAccent={(theme) => setCurrentAccent(theme.hex)}
         />
 
         <ExperienceTimeline />
